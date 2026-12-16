@@ -1,40 +1,43 @@
 {% extends 'employees/base.html' %}
 
+{% block title %}Employee List | Employee Management{% endblock %}
+
 {% block content %}
 
 <h2>Employee List</h2>
 
-<a href="{% url 'employee_add' %}">Add Employee</a>
+<a class="add-link" href="{% url 'employee_add' %}">Add Employee</a>
 
-<table border="1" cellpadding="10">
-
-    <tr>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Department</th>
-        <th>Salary</th>
-        <th>Actions</th>
-    </tr>
-
-    {% for emp in employees %}
-    <tr>
-        <td>{{ emp.name }}</td>
-        <td>{{ emp.email }}</td>
-        <td>{{ emp.department }}</td>
-        <td>{{ emp.salary }}</td>
-
-        <td>
-            <a href="{% url 'employee_edit' emp.pk %}">Edit</a>
-
-            <a href="{% url 'employee_delete' emp.pk %}">Delete</a>
-        </td>
-    </tr>
-    {% empty %}
-    <tr>
-        <td colspan="5">No employees found.</td>
-    </tr>
-    {% endfor %}
-
-</table>
+<div class="table-wrap">
+    <table class="employee-table">
+        <thead>
+            <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Department</th>
+                <th scope="col">Salary</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for emp in employees %}
+            <tr>
+                <td>{{ emp.name }}</td>
+                <td>{{ emp.email }}</td>
+                <td>{{ emp.department }}</td>
+                <td>{{ emp.salary }}</td>
+                <td>
+                    <a class="action-link" href="{% url 'employee_edit' emp.pk %}">Edit</a>
+                    <a class="action-link" href="{% url 'employee_delete' emp.pk %}">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No employees found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
 
 {% endblock %}
